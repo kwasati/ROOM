@@ -4,9 +4,10 @@ import Layout from '../../layouts/Layout.astro';
 // content port จาก intensivetrader.com/src/pages/ea/gdbasket.astro (เดิม)
 const MAIN = 'https://intensivetrader.com';
 const JOURNAL = 'https://journal.intensivetrader.com/';
-const DL_LATEST = `${MAIN}/d/gdbasket`; // main button - redirect to the latest file v4.10 (publish/releases/v4.10/gdBasket_v4.10.ex5)
-const DL_MT5 = `${MAIN}/d/gdbasket-mt5`; // MT5 (XM) portable zip + gdBasket v4.10 - GitHub release kwasati/gdbasket-releases
+const DL_LATEST = `${MAIN}/d/gdbasket`; // main button - redirect to the latest file v4.11 (publish/releases/v4.11/gdBasket_v4.11.ex5)
+const DL_MT5 = `${MAIN}/d/gdbasket-mt5`; // MT5 (XM) portable zip + gdBasket v4.11 - GitHub release kwasati/gdbasket-releases
 const DL_AGILE_SET = `${MAIN}/d/gdbasket-agile-set`;
+const DL_V410 = `${MAIN}/d/gdbasket-v410`;
 const DL_V401 = `${MAIN}/d/gdbasket-v401`;
 const DL_SET = `${MAIN}/d/gdbasket-veloce26-set`;
 const DL_V322 = `${MAIN}/d/gdbasket-v322`;
@@ -75,6 +76,7 @@ const features = [
   { title: 'อ่านตลาด 3 ชั้น', desc: 'ก่อนเปิดตะกร้า ระบบวัด 3 อย่างจากแท่งที่ปิดล่าสุด: ตลาดผันผวนแค่ไหน (Gear) · ร้อนกว่าปกติแค่ไหน (Market Temp) · ราคาอยู่โซนไหน (House)', tag: 'Gear · Market Temp · House' },
   { title: '56 ชุดค่า ล็อกต่อตะกร้า', desc: '4 เกียร์ × 7 ช่วงความร้อน × 2 บ้าน = 56 ชุดค่า (ขนาดไม้ · ระยะกริด · TP) ตะกร้าเปิดด้วยชุดไหน ใช้ชุดนั้นจนปิด ไม่เปลี่ยนกลางทาง', tag: 'ล็อกชุดค่าตั้งแต่ไม้แรก' },
   { title: 'ข้ามตลาดที่ไม่คุ้ม', desc: 'ตลาดร้อนเกิน หรือราคาอยู่โซนกลางระหว่างเส้นบ้าน — ระบบไม่เปิดตะกร้า รอจังหวะถัดไป', tag: 'ไม่เปิดเมื่อไม่คุ้ม' },
+  { title: 'Rolling Capital', desc: 'ทุนต่อรอบโตตามเงินในบัญชี (1/2 · 1/3 · 1/4) ยกทุนกลางรอบทุกครั้งที่โต +5% และกัน 25% ของกำไรรอบที่สำเร็จไว้ในกระดาน "To withdraw" · เป้ารอบยึดทุนตอนเริ่มรอบ', tag: 'Rolling · +5% · แผนถอน' },
 ];
 
 const engineSteps = [
@@ -93,7 +95,8 @@ const howSteps = [
 ];
 
 const releases = [
-  { version: 'v4.10', dateLabel: '10 พ.ย. 2026', latest: true, url: DL_LATEST },
+  { version: 'v4.11', dateLabel: '24 พ.ย. 2026', latest: true, url: DL_LATEST },
+  { version: 'v4.10', dateLabel: '10 พ.ย. 2026', latest: false, url: DL_V410 },
   { version: 'v4.01', dateLabel: '6 พ.ย. 2026', latest: false, url: DL_V401 },
   { version: 'v4.00', dateLabel: '26 ต.ค. 2026', latest: false },
   { version: 'v3.22', dateLabel: '28 ก.ย. 2026', latest: false, url: DL_V322 },
@@ -112,26 +115,27 @@ const fileRows = [
   { icon: 'doc', name: 'ภาพรวม gdBasket', note: 'Adaptive Buy Grid Behavior EA · ทยอยซื้อเป็นชุด ปิดรับกำไรทั้งชุด', meta: 'อ่าน', href: '#readme', color: 'text-gray' },
   { icon: 'gear', name: 'วิธีติดตั้ง', note: 'ลงใน MT5 · ลากใส่กราฟ GOLD M15 · 6 ขั้นจบ', meta: '6 ขั้น', href: '#install', color: 'text-secondary' },
   { icon: 'modes', name: 'Mode AGILE (ค่าตั้งต้น)', note: 'ล็อกชุดค่าให้ทุกตะกร้า ไม่ต้องตั้งเอง · Mode CUSTOM 28 ช่อง', meta: 'พร้อมใช้', href: '#modes', color: 'text-primary' },
+  { icon: 'modes', name: 'Rolling Capital', note: 'ทุนตามเงินในบัญชี · แผนถอน · ค่าตั้งต้น v4.11', meta: 'อ่าน', href: '#rolling', color: 'text-primary' },
   { icon: 'star', name: 'จุดเด่น', note: 'Adaptive Grid / Market Temperature / PPTS / Common-TP', meta: 'อ่าน', href: '#features', color: 'text-primary' },
   { icon: 'risk', name: 'ความเสี่ยงที่ต้องรู้', note: 'Buy Grid · Capital · เงินค้ำ · ข้อจำกัดก่อนใช้', meta: 'สำคัญ', href: '#risk', color: 'text-secondary' },
-  { icon: 'clock', name: 'Releases', note: 'v4.10 · v4.01 · v4.00 · v3.22 · v3.11 · v3.10 · v3.092 · v2.02 · v2.01 · v2.00 · v1.37 · v1.18', meta: '12 rel', href: '/ea/gdbasket/changelog', color: 'text-gray' },
-  { icon: 'dl', name: 'gdBasket v4.10', note: 'พร้อมใช้ · โหลดฟรี', meta: 'ดาวน์โหลด', href: DL_LATEST, color: 'text-green', download: true },
+  { icon: 'clock', name: 'Releases', note: 'v4.11 · v4.10 · v4.01 · v4.00 · v3.22 · v3.11 · v3.10 · v3.092 · v2.02 · v2.01 · v2.00 · v1.37 · v1.18', meta: '13 rel', href: '/ea/gdbasket/changelog', color: 'text-gray' },
+  { icon: 'dl', name: 'gdBasket v4.11', note: 'พร้อมใช้ · โหลดฟรี', meta: 'ดาวน์โหลด', href: DL_LATEST, color: 'text-green', download: true },
   { icon: 'mt5', name: 'gdBasket MT5 (Windows)', note: 'MT5 ของ XM + gdBasket พร้อมใช้ · แตก zip แล้วกด Create Desktop Shortcut', meta: 'โหลด zip', href: DL_MT5, color: 'text-green', download: true },
   { icon: 'journal', name: 'Trading Journal', note: 'ผลเทรดจริงรายวัน · กำไร/ขาดทุนต่อรอบ', meta: 'ดูประวัติ', href: JOURNAL, color: 'text-primary', accent: true },
 ];
 
 const installSteps = [
-  'ดาวน์โหลดไฟล์ <strong>gdBasket v4.10</strong> จากปุ่มด้านบน',
+  'ดาวน์โหลดไฟล์ <strong>gdBasket v4.11</strong> จากปุ่มด้านบน',
   'เปิด <strong>MetaTrader 5</strong> (ยังไม่มี? <a href="https://intensivetrader.com/d/gdbasket-mt5" class="text-primary hover:underline">โหลด MT5 พร้อม gdBasket</a>) → <strong>File → Open Data Folder</strong>',
   'วางไฟล์ในโฟลเดอร์ <code class="install-path">MQL5 → Experts</code>',
   'ปิดเปิด MT5 ใหม่ หรือกด <strong>Refresh</strong> ใน Navigator',
   'ลาก <strong>gdBasket</strong> ใส่กราฟ <strong>GOLD M15</strong> → ติ๊กอนุญาตเทรดอัตโนมัติ → กดปุ่ม <strong>Algo Trading</strong> ให้ขึ้น<strong class="text-green">สีเขียว</strong>',
-  'ตั้ง <strong>Capital</strong> = เงินที่ยอมเสียได้ต่อรอบ — Standard ขั้นต่ำ <strong>$1,000</strong> · Micro ขั้นต่ำ <strong>$100</strong> (ต่ำกว่านี้ EA จะไม่เปิดออเดอร์) และใช้ <strong>AGILE</strong> ที่ตั้งมาให้พร้อมใช้ได้เลย',
+  'ตั้ง <strong>Capital</strong> = เงินที่ยอมเสียได้ต่อรอบ — Standard ขั้นต่ำ <strong>$1,000</strong> · Micro ขั้นต่ำ <strong>$100</strong> (ต่ำกว่านี้ EA จะไม่เปิดออเดอร์) และใช้ <strong>AGILE</strong> ที่ตั้งมาให้พร้อมใช้ได้เลย · เปิด Rolling (ค่าตั้งต้น v4.11): Capital ที่กรอกคือพื้นทุน EA ตั้งทุนต่อรอบเป็นเงินในบัญชี x 1/2 เอง — ดู <a href="#rolling">Rolling Capital</a>',
 ];
 
 ---
 
-<Layout title="gdBasket — Adaptive Buy Grid Behavior EA · GOLD M15 | Room" description="EA เทรดทองคำด้วยระบบ Adaptive Grid Behavior ปรับพฤติกรรมตามความผันผวนตลาดเองอัตโนมัติ เสริมด้วย Peak Profit Trail System เก็บกำไรเก่ง ใช้ Common-TP/SL วางจริงที่โบรก ถึงเป้าปิดให้เองแม้ไม่ได้เปิดเครื่อง — Mode AGILE ผลย้อนหลัง 8 ปี 2018–2026 — โหลดฟรี v4.10" ogImage="https://room.intensivetrader.com/gdbasket-og.png" ogImageWidth={1200} ogImageHeight={630}>
+<Layout title="gdBasket — Adaptive Buy Grid Behavior EA · GOLD M15 | Room" description="EA เทรดทองคำด้วยระบบ Adaptive Grid Behavior ปรับพฤติกรรมตามความผันผวนตลาดเองอัตโนมัติ เสริมด้วย Peak Profit Trail System เก็บกำไรเก่ง ใช้ Common-TP/SL วางจริงที่โบรก ถึงเป้าปิดให้เองแม้ไม่ได้เปิดเครื่อง — Mode AGILE ผลย้อนหลัง 8 ปี 2018–2026 — โหลดฟรี v4.11" ogImage="https://room.intensivetrader.com/gdbasket-og.png" ogImageWidth={1200} ogImageHeight={630}>
 <div id="main-content" class="repo-page">
   <div class="repo-shell max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -153,7 +157,7 @@ const installSteps = [
           <p>Adaptive Buy Grid Behavior EA · GOLD M15</p>
         </div>
       </div>
-      <div class="repo-version"><span>เวอร์ชัน</span><strong>v4.10</strong></div>
+      <div class="repo-version"><span>เวอร์ชัน</span><strong>v4.11</strong></div>
     </header>
 
     <!-- (c) SUB-NAV TABS -->
@@ -172,7 +176,7 @@ const installSteps = [
       </a>
       <a href="/ea/gdbasket/changelog">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        Releases <span>10</span>
+        Releases <span>{releases.length}</span>
       </a>
       <a href={JOURNAL}>Trading Journal</a>
     </nav>
@@ -185,21 +189,21 @@ const installSteps = [
         <div class="repo-toolbar">
           <div class="branch-pill">
             <svg class="w-4 h-4 text-gray" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v10m0-10a2 2 0 100-4 2 2 0 000 4zm0 10a2 2 0 100 4 2 2 0 000-4zm8-6a2 2 0 100-4 2 2 0 000 4zm0 0v1a3 3 0 01-3 3H9"/></svg>
-            <strong>v4.10</strong>
+            <strong>v4.11</strong>
           </div>
           <span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.99 1.99 0 013 12V7a4 4 0 014-4z"/></svg>
-            <strong>10</strong> เวอร์ชัน
+            <strong>{releases.length}</strong> เวอร์ชัน
           </span>
           <a href={DL_LATEST} download class="repo-download compact">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            ดาวน์โหลดฟรี <span>v4.10</span>
+            ดาวน์โหลดฟรี <span>v4.11</span>
           </a>
           <a href={DL_MT5} download class="repo-download outline">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             ดาวน์โหลด MT5
           </a>
-          <p>ไฟล์รุ่น <strong>v4.10</strong> — ใช้ได้เฉพาะบัญชี <strong>XM</strong> (ทองคำ ไทม์เฟรม M15) ล็อกไว้ในตัว EA</p>
+          <p>ไฟล์รุ่น <strong>v4.11</strong> — ใช้ได้เฉพาะบัญชี <strong>XM</strong> (ทองคำ ไทม์เฟรม M15) ล็อกไว้ในตัว EA</p>
         </div>
 
         <!-- (e) FILE BROWSER -->
@@ -207,8 +211,8 @@ const installSteps = [
           <div class="commit-row">
             <img src={`${MAIN}/profile.jpg`} class="commit-avatar" alt="" />
             <strong>IntensiveTrader</strong>
-            <p>v4.10 — CUSTOM ปรับ AGILE Gear ได้เต็มระบบ</p>
-            <time>อัปเดตไฟล์ 10 พ.ย. 2026</time>
+            <p>v4.11 — Rolling Capital ใช้กับบัญชีจริงได้แล้ว</p>
+            <time>อัปเดตไฟล์ 24 พ.ย. 2026</time>
           </div>
           <div class="file-list">
             {fileRows.map((row) => (
@@ -289,7 +293,8 @@ const installSteps = [
             <strong>README</strong>
           </div>
           <div class="readme-body">
-            <img class="readme-chart" src="/gdbasket-chart-v302.png" alt="gdBasket VELOCE26 รันจริงบนกราฟ GOLD M15 — เห็นแผง Live Management ใหม่" />
+            <img class="readme-chart" src="/gdbasket-chart-v411.png" alt="gdBasket v4.11 รันจริงบนกราฟ GOLDm# M15 — แผง Live Management พร้อมหมวด Rolling" />
+            <p style="margin:-8px 0 14px;font-size:11px;color:var(--color-gray)">รูปแผง v4.11 รันจริง (บัญชี Micro · Rolling +5% · 1/3 — ค่าตั้งต้นคือ 1/2)</p>
             <h1 class="pixel">gdBasket</h1>
             <p class="readme-subtitle">Adaptive Buy Grid Behavior EA</p>
             <p>EA เทรดทองคำด้วยระบบ <strong>Adaptive Grid Behavior</strong> ปรับพฤติกรรมการวาง Grid ตามสภาวะความผันผวนของตลาดแบบอัตโนมัติ และเสริมความแกร่งในการทำกำไรด้วยระบบ <strong>Peak Profit Trail System</strong> เก็บกำไรเก่ง เติมไม้ทำกำไรในช่วงตลาดพุ่ง — ใช้ระบบ Safety แบบ <strong>Common-TP/SL</strong> ที่วางจริงไว้ที่โบรก — ถึงเป้าปิดให้เองแม้คุณไม่ได้เปิดเครื่อง</p>
@@ -302,11 +307,19 @@ const installSteps = [
               <div><dt>กำไรจากรอบสำเร็จ</dt><dd class="positive">+27,061</dd></div>
               <div><dt>PF (รอบจบ)</dt><dd>11.21</dd></div>
             </dl>
-            <p class="fine-print mb-6">ผลทดสอบย้อนหลัง AGILE · ทุนบัญชี 100,000 · Capital / round 1,000 · GOLD#.xm M15 · 2018.01.01 → 2026.10.16 · leverage 500 · Model 4 · execution-mode 50 · ตัวเลขจาก gdBasket v4.01 (ซอร์สเดียวกับไฟล์ที่แจก)</p>
+            <div class="roll-kpi-wrap"><p class="roll-kpi-title"><b>Rolling Capital</b> · ค่าตั้งต้น v4.11 (+5% · ถอน 25% · ทุน 1/2) · ฝาก 2,000</p>
+            <dl aria-label="สรุปผล Rolling Capital" class="kpi-row roll-kpi"><div><dt>net (รอบจบ) 8 ปี (USD)</dt><dd class="positive">+14,367,174</dd></div>
+            <div><dt>สำเร็จ : โดนล้าง (จาก 38 รอบ · 1 ค้าง)</dt><dd>32 : 5</dd></div>
+            <div><dt>ถอนสะสม (USD)</dt><dd class="positive">+3,777,549</dd></div>
+            <div><dt>รอบสำเร็จ median (วัน)</dt><dd>45.7</dd></div>
+            </dl>
+            <p class="fine-print">ผลทดสอบย้อนหลัง Rolling (ค่าตั้งต้น v4.11) · ฝาก 2,000 · Capital 1,000 · GOLD#.xm M15 · 2018.01.01 → 2026.10.31 · leverage 500 · execution-mode 50 · คนละชุดเทสกับแถว AGILE ด้านบน · ถอนสะสม = ยอดที่ EA กันไว้ในกระดาน "To withdraw" จากกำไรรอบที่สำเร็จ อยู่ใน net แล้ว ไม่ใช่กำไรเพิ่ม · ยอดส่วนใหญ่มาจากปี 2025–2026 · ดู <a href="#rolling-results">ผลทดสอบ Rolling Capital</a></p>
+            </div>
+            <p class="fine-print mb-6">ผลทดสอบย้อนหลัง AGILE · ทุนบัญชี 100,000 · Capital / round 1,000 · GOLD#.xm M15 · 2018.01.01 → 2026.10.16 · leverage 500 · Model 4 · execution-mode 50 · ตัวเลขจาก gdBasket v4.01 (ซอร์สเดียวกับไฟล์ที่แจก) · ตาราง AGILE ชุดนี้คือกรณีปิด Rolling (v4.11 ปิด Rolling ได้ผลตรงกับ v4.10 ทุกไม้)</p>
 
             <h2 id="features">จุดเด่นของระบบ</h2>
             <p>AGILE อ่านตลาด 3 ชั้นก่อนเปิดทุกรอบ แล้วเลือกชุดค่าที่เข้ากับตลาดตอนนั้น — ไม่ใช้ชุดเดียวตลอดปี</p>
-            <div class="gdb-core-features">
+            <div class="gdb-core-features g2x2">
               {features.map((f, i) => (
                 <section>
                   <span class="gdb-core-num">0{i + 1}</span>
@@ -336,10 +349,10 @@ const installSteps = [
               ))}
             </ol>
 
-            <div class="readme-callout">
-              <p>gdBasket ทำงานเป็นรอบ ๆ — แต่ละรอบตั้งเป้ากำไรเท่ากับ <strong>Capital</strong> (ทุนต่อรอบ) ที่คุณกรอก</p>
-              <p>ตั้ง Capital <strong>$1,000</strong> → รอบนี้พยายามปั้นให้ได้ <strong>$1,000</strong> และถ้าพลาดจริงก็เสียไม่เกิน <strong>$1,000</strong> ต่อรอบ — เพดานได้ / เสียชัดตั้งแต่ต้น</p>
-              <p>Mode AGILE: ช่องเดียวที่ต้องกรอกคือ <strong>Capital</strong></p>
+            <div class="readme-callout"> <p>gdBasket ทำงานเป็นรอบ ๆ — แต่ละรอบตั้งเป้ากำไรเท่ากับ <strong>Capital</strong> (ทุนต่อรอบ) ที่คุณกรอก</p>
+            <p>ตั้ง Capital <strong>$1,000</strong> → รอบนี้พยายามปั้นให้ได้ <strong>$1,000</strong> และถ้าพลาดจริงก็เสียราว <strong>$1,000</strong> ต่อรอบ — เพดานได้ / เสียชัดตั้งแต่ต้น (กรณีปิด Rolling)</p>
+            <p>เปิด Rolling (ค่าตั้งต้น v4.11): ทุนและเป้าต่อรอบ = (เงินในบัญชี − ยอดรอถอน) ÷ 2 · ยกทุนกลางรอบแล้ว รอบที่พลาดเสียได้เกินทุนตอนเริ่มรอบ</p>
+            <p>Mode AGILE: ช่องเดียวที่ต้องกรอกคือ <strong>Capital</strong> · เปิด Rolling (ค่าตั้งต้น v4.11): Capital คือพื้นทุนขั้นต่ำ ทุนจริงต่อรอบ EA คิดจากเงินในบัญชี — ดู <a href="#rolling">Rolling Capital</a></p>
             </div>
 
             <h2>จัดการกำไรและความเสียหายเป็นชุดเดียวกัน</h2>
@@ -359,12 +372,77 @@ const installSteps = [
             </div>
 
             <h2 id="capital">Capital ต่อรอบ</h2>
-            <div class="gdb-capital-grid">
-              <div>
-                <div class="gdb-formula">$1,000 → เป้ากำไร $1,000</div>
-                <p>Capital คือเงินที่มึงยอมเสี่ยงต่อหนึ่งรอบ ไม่ใช่ยอดเงินทั้งหมดในบัญชี ระบบใช้ตัวเลขนี้เป็นฐานคำนวณขนาดไม้ เป้ากำไร และเพดานของรอบ</p>
-                <p class="fine-print">ราคา Gap หรือ Slippage อาจทำให้ผลจริงเกินจุดที่ตั้งใจ จึงไม่ใช่ยอดขาดทุนสูงสุดแบบรับประกัน</p>
-              </div>
+            <div class="gdb-capital-grid"> <div> <div class="gdb-formula">$1,000 → เป้ากำไร $1,000</div>
+            <p>Capital คือเงินที่คุณยอมเสี่ยงต่อหนึ่งรอบ ไม่ใช่ยอดเงินทั้งหมดในบัญชี ระบบใช้ตัวเลขนี้เป็นฐานคำนวณขนาดไม้ เป้ากำไร และเพดานของรอบ</p>
+            <p class="fine-print">ราคา Gap หรือ Slippage อาจทำให้ผลจริงเกินจุดที่ตั้งใจ จึงไม่ใช่ยอดขาดทุนสูงสุดแบบรับประกัน</p>
+            <p class="fine-print">ตัวอย่างด้านบนคือกรณีปิด Rolling · เปิด Rolling: เป้ารอบและขนาดไม้ตามทุนที่ทบแล้ว ไม่ใช่ Capital ที่กรอก</p>
+            </div>
+            </div>
+
+            <h2 class="scroll-mt-20" id="rolling">Rolling Capital</h2>
+            <div class="roll-body">
+            <p>Rolling Capital ทำให้ทุนต่อรอบโตตามบัญชี แทนที่จะอยู่ที่ Capital ที่กรอกไว้ตลอด · v4.11 เปิดเป็นค่าตั้งต้น</p>
+            <div class="gdb-safety-grid g2x2">
+            <section>
+            <b>ทุนต่อรอบ = (เงินในบัญชี − ยอดรอถอน) x 1/2</b>
+            <p>เลือกได้ 1/2 (ทุนพอรับรอบเสียเต็ม 2 รอบ) · 1/3 · 1/4 · ขนาดไม้ เป้ารอบ และเพดานของรอบ คิดจากทุนนี้ · คิดใหม่ทุกครั้งที่จบรอบ ขึ้นหรือลงตามเงินในบัญชี</p>
+            </section>
+            <section>
+            <b>Capital แรกคือพื้นทุน</b>
+            <p>Capital ที่กรอกคือขั้นต่ำ · ทุนลดตามเงินได้ แต่ไม่ต่ำกว่าพื้นนี้ · เงินในบัญชีเหลือน้อยกว่าทุนเมื่อไร EA หยุดเปิดตะกร้าใหม่จนกว่าจะเติมเงิน</p>
+            </section>
+            <section>
+            <b>ยกทุนกลางรอบทุก +5%</b>
+            <p>+5%: ตอนปิดตะกร้า ถ้า (เงิน − ยอดรอถอน) ÷ 2 โตเกินทุนตอนนี้ 5% ขึ้นไป ทุนถูกยกทันที · เลือกได้ +5% / +10% / +20% / +25% / +50% · Every round = คิดทุนใหม่ตอนจบรอบอย่างเดียว ไม่ยกกลางรอบ</p>
+            </section>
+            <section>
+            <b>เป้ารอบล็อกไว้</b>
+            <p>เป้าของรอบ = ทุนตอนเริ่มรอบ · ยกทุนกลางรอบทำให้ไม้ใหญ่ขึ้น แต่เป้าไม่ขยับ</p>
+            </section>
+            </div>
+            <h3>แผนถอน</h3>
+            <div class="readme-callout">
+            <p><strong>25% ของกำไรทุกรอบที่สำเร็จ</strong> ถูกกันไว้ในกระดาน "To withdraw" บนแผง</p>
+            <p>EA ไม่ถอนเงินเอง · คุณถอนเอง แล้วยอดในกระดานจะลดลงเมื่อเงินถอนออกจริง</p>
+            <p>แผนถอนเลือกได้: ไม่ถอน / 10% / 25% / 50% ของกำไรรอบที่สำเร็จ หรือ Goal (กันส่วนที่ยอดบัญชีเกิน Goal USD ที่ตั้งไว้)</p>
+            </div>
+            <div aria-label="Panel preview (Rolling On)" class="panel-prev">
+            <div class="pp-cap">ตัวอย่างแผง · แถวที่เพิ่มหรือเปลี่ยนชื่อใน v4.11</div>
+            <div class="pp-h">======= Live Management ===</div>
+            <div class="pp-r chg"><span>51,120.43</span><span>Capital</span></div>
+            <div class="pp-r chg"><span>51,120.43</span><span>Goal</span></div>
+            <div class="pp-h chg">====== Rolling +5% · 1/2 ===</div>
+            <div class="pp-r chg"><span>เงินในบัญชี − To withdraw</span><span>Rolling base</span></div>
+            <div class="pp-r chg"><span>224.08</span><span>To withdraw</span></div>
+            <div class="pp-r chg"><span>(โชว์เมื่อมียอด)</span><span>Next wd</span></div>
+            </div>
+            <h3>ช่องตั้งค่าและค่าตั้งต้นของ v4.11</h3>
+            <div class="proof-table-wrap mb-4"><table class="proof-table">
+            <thead>
+            <tr>
+            <th>Input</th><th>ค่าตั้งต้น</th><th>ตัวเลือก</th></tr>
+            </thead>
+            <tbody>
+            <tr class="total">
+            <td>Rolling</td><td>Every +5%</td><td>Off / Every round / Every +5% / Every +10% / Every +20% / Every +25% / Every +50%</td></tr>
+            <tr>
+            <td>Capital = balance x</td><td>1/2 (survives 2x)</td><td>1/2 (survives 2x) / 1/3 / 1/4</td></tr>
+            <tr>
+            <td>Capital ceiling USD (0 = broker limit only)</td><td>0.0</td><td>0 = ไม่จำกัด (ใช้เพดานโบรก)</td></tr>
+            <tr class="total">
+            <td>Withdraw plan</td><td>25% of each winning round</td><td>None / 10% of each winning round / 25% of each winning round / 50% of each winning round / Goal: withdraw above goal</td></tr>
+            <tr>
+            <td>Goal USD (Goal plan only)</td><td>0.0</td><td>ใช้เฉพาะแผน Goal</td></tr>
+            <tr>
+            <td>Fix "To withdraw" once USD (-1 = off)</td><td>-1.0</td><td>ตั้งยอดในกระดาน To withdraw ใหม่ครั้งเดียว (เช่น แก้ยอดหลังถอนเอง) · -1 = ไม่ทำอะไร</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p class="fine-print mb-4">ค่าตั้งต้นของ v4.11 = เปิด Rolling · +5% · ถอน 25% · ทุน 1/2 · ปิด Rolling: ช่องแผนถอนไม่มีผล และแผงเหมือน v4.10</p>
+            <div class="risk-note">
+            <span aria-hidden="true">⚠</span>
+            <p><strong>อัปจาก v4.10</strong> — Rolling จะเปิดเองทันที · ทุนเริ่มที่ Capital เดิมของคุณ · พอปิดตะกร้าแรก ถ้าเงินในบัญชี ÷ 2 สูงกว่าทุนเดิม 5% ขึ้นไป ทุนจะถูกยกเป็นเงิน ÷ 2 ทันที (ตัวอย่าง: Capital 1,000 บัญชี 10,000 → ทุน 5,000 ไม้ใหญ่ขึ้น 5 เท่า) · Capital เดิมสูงกว่าครึ่งบัญชีอยู่แล้ว = ใช้ค่าเดิม · อยากได้แบบเดิมให้ตั้ง <strong>Rolling = Off</strong>.</p>
+            </div>
             </div>
 
             <h2>พร้อมใช้จริงบนพอร์ตจริง</h2>
@@ -373,13 +451,16 @@ const installSteps = [
               <section><b>จำสถานะหลังรีสตาร์ต</b><p>ไล่ประวัติจริงกลับมาประกอบรอบเดิม ไม่เริ่มนับใหม่เป็นศูนย์</p></section>
               <section><b>พักหลังชนเพดาน</b><p>เว้นช่วงก่อนเริ่มรอบใหม่ ไม่รีบกลับเข้าเทรดทันทีหลังรอบเสีย</p></section>
               <section><b>Live Management Panel</b><p>เห็นกำไรรอบปัจจุบัน สถานะ และเหตุผลที่ยังไม่เปิดไม้บนกราฟ</p></section>
+              <section>
+              <b>Rolling Capital</b><p>ทุนต่อรอบตามเงินในบัญชี และแผนถอนกันกำไรที่จะถอนไว้ในกระดาน · EA ไม่ถอนเงินเอง</p>
+              </section>
             </div>
 
             <h2 id="modes">เลือกใช้ได้ 2 แบบ</h2>
             <div class="gdb-safety-grid">
               <section id="engine-agile">
                 <b>AGILE (ค่าตั้งต้น)</b>
-                <p>ไม่ต้องตั้งอะไร กรอกแค่ Capital · 56 ชุดค่าที่จูนแล้วล็อกในตัว EA · ผลย้อนหลัง 2018.01 – 2026.10: 27 รอบสำเร็จ / 6 SO · กำไร +24,647 (ทุนต่อรอบ 1,000)</p>
+                <p>ไม่ต้องตั้งอะไร กรอกแค่ Capital · 56 ชุดค่าที่จูนแล้วล็อกในตัว EA · ผลย้อนหลัง 2018.01 – 2026.10: 27 รอบสำเร็จ / 6 SO · กำไร +24,647 (ทุนต่อรอบ 1,000) · Rolling Capital (เปิดเป็นค่าตั้งต้น) มีช่องตั้งค่าของตัวเอง — ดู <a href="#rolling">Rolling Capital</a> · ผลในท่อนนี้คือกรณีปิด Rolling</p>
                 <dl class="gdb-mode-tiles">
                   <div><dt>net (รอบจบ)</dt><dd>+24,647</dd></div>
                   <div><dt>รอบสำเร็จ</dt><dd>27</dd></div>
@@ -399,6 +480,29 @@ const installSteps = [
 
             <h2 id="results">ผลทดสอบย้อนหลัง</h2>
             <p>ตัวเลขด้านล่างมีไว้ให้เห็นพฤติกรรมของ AGILE บนข้อมูลในอดีต ไม่ใช่คำรับประกันผลตอบแทนในอนาคต</p>
+            <div class="roll-results">
+            <h3 id="rolling-results">ผลทดสอบ Rolling Capital</h3>
+            <p class="fine-print"><strong>ชุดเทส:</strong> v4.11 · AGILE · ฝาก 2,000 · Capital 1,000 · ทุน = เงินในบัญชี x 1/2 · GOLD#.xm M15 2018.01.01 → 2026.10.31 · leverage 500 · Model 4 · execution-mode 50 · ตั้งค่าคนละชุดกับตาราง AGILE ด้านล่าง (ทุนบัญชี 100,000 · ปิด Rolling) เทียบตัวเลขกันตรง ๆ ไม่ได้</p>
+            <p><strong>8 ปี — แผนถอนเป็นตัวตัดสิน</strong> ตัววัดคือเงินสดที่ถอนออกได้ ไม่ใช่ยอดในบัญชี · ราคาชุดเดียว ยอดส่วนใหญ่มาจากปี 2025–2026</p>
+            <div class="proof-table-wrap mb-4"><table class="proof-table">
+            <thead>
+            <tr>
+            <th>Rolling x ถอน</th><th>ยอดถอนรวม</th><th>เงินเหลือในพอร์ต</th><th>DD equity (MT5)</th><th>W / SO</th></tr>
+            </thead>
+            <tbody>
+            <tr class="total">
+            <td>+5% ถอน 25% <span class="default-tag">ค่าตั้งต้น</span></td><td class="positive">3,777,549</td><td>14,369,174</td><td>32.9%</td><td>32 / 5</td></tr>
+            <tr>
+            <td>+5% ถอน 10%</td><td class="positive">3,445,276</td><td>31,600,956</td><td>18.2%</td><td>32 / 5</td></tr>
+            <tr>
+            <td>+10% ถอน 25%</td><td class="positive">2,318,715</td><td>7,301,824</td><td>45.8%</td><td>30 / 6</td></tr>
+            <tr>
+            <td>Every ถอน 25%</td><td class="positive">547,867</td><td>2,140,532</td><td>23.9%</td><td>25 / 5</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p class="fine-print mb-4">ยอดถอน = ยอดที่ EA กันไว้ในกระดาน "To withdraw" จากกำไรรอบที่สำเร็จ (ใน tester เงินไม่ได้ออกจากบัญชีจริง) อยู่ใน "เงินเหลือในพอร์ต" แล้ว · ทุกชุดมีรอบค้าง 1 รอบตอนจบเทส · ทุกชุดใช้ราคาชุดเดียวกัน</p>
+            </div>
             <div id="tbl-agile" class="proof-table-wrap mb-4">
               <table class="proof-table">
                 <thead>
@@ -446,11 +550,11 @@ const installSteps = [
                 </thead>
                 <tbody>
                   <tr class="total"><td>AGILE</td><td>27</td><td>6</td><td class="positive">+24,647</td><td>11.21</td></tr>
-                  <tr><td>VELOCE26 (.set · Mode CUSTOM)</td><td>24</td><td>19</td><td class="positive">+14,702</td><td>2.56</td></tr>
+                  <tr><td>VELOCE26 (.set · Mode CUSTOM)</td><td>24</td><td>19</td><td class="positive">+14,697</td><td>2.56</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="fine-print mb-6">ทุน 100,000 · Capital / round 1,000 · 2018.01.01 → 2026.09.29 · GOLD#.xm M15 · ผลทดสอบย้อนหลัง ไม่ใช่คำรับประกัน</p>
+            <p class="fine-print mb-6">ทุน 100,000 · Capital / round 1,000 · 2018.01.01 → 2026.10.31 · GOLD#.xm M15 · ผลทดสอบย้อนหลัง ไม่ใช่คำรับประกัน</p>
 
             <div class="readme-callout" style="text-align:center;margin:6px 0 28px;">
               <p style="margin:0 0 6px;color:var(--color-gray-light);font-size:15px;font-weight:700;">อยากรู้ตัวเลขทุกตัวแบบไม่มีย่อ?</p>
@@ -467,16 +571,28 @@ const installSteps = [
                 <b>gdBasket มีระบบคุมความเสียหาย แต่ยังเป็น Buy Grid</b>
                 <p>ระบบช่วยจัดการความเสี่ยง ไม่ได้กำจัดความเสี่ยงจากตลาด</p>
               </div>
-              <div class="gdb-risk-list">
-                <div><b>ซื้ออย่างเดียว และไม่ได้ทำนายทิศทาง</b><p>เปิด Buy ตามเวลาและสภาพตลาด ไม่ได้รอสัญญาณว่าราคาจะขึ้นแน่นอน</p></div>
-                <div><b>ราคาลงต่อ ระบบจะสะสมไม้</b><p>อาจเห็นขาดทุนค้างสูงก่อนตลาดเด้งกลับ หรือก่อนถึงจุดหยุดรวม</p></div>
-                <div><b>ไม่มี Stop Loss แยกรายไม้</b><p>ทุกไม้ถูกดูแลเป็นกองเดียว และใช้จุดหยุดรวมของทั้งรอบ</p></div>
-                <div><b>หนึ่งรอบอาจเสียใกล้เคียง Capital</b><p>Gap, Slippage หรือสภาพคล่องบางช่วง อาจทำให้ผลจริงเกินระดับที่ตั้งใจ</p></div>
-                <div><b>ผลย้อนหลังไม่รับประกันอนาคต</b><p>Spread, Swap, Slippage และตลาดจริงอาจทำให้ผลต่างจากการทดสอบ</p></div>
-                <div><b>ใช้เฉพาะ XM GOLD M15</b><p>ค่าของระบบออกแบบกับสัญญา XM ไม่ควรนำไปใช้กับโบรกหรือสินทรัพย์อื่น</p></div>
-                <div><b>EA ต้องทำงานต่อเนื่องเพื่อจัดการไม้ใหม่</b><p>TP/SL ที่โบรกยังอยู่ แต่การเปิดและปรับแผนใหม่ต้องให้ EA ทำงาน</p></div>
+              <div class="gdb-risk-list"> <div><b>ซื้ออย่างเดียว และไม่ได้ทำนายทิศทาง</b><p>เปิด Buy ตามเวลาและสภาพตลาด ไม่ได้รอสัญญาณว่าราคาจะขึ้นแน่นอน</p>
               </div>
-              <div class="gdb-risk-rule"><strong>หลักที่ใช้:</strong> มีทุนเท่าไร เอามาหาร 3 แล้วใช้ผลลัพธ์เป็น Capital เพื่อไม่ให้รอบเดียวกินเงินทั้งบัญชี</div>
+              <div><b>ราคาลงต่อ ระบบจะสะสมไม้</b><p>อาจเห็นขาดทุนค้างสูงก่อนตลาดเด้งกลับ หรือก่อนถึงจุดหยุดรวม</p>
+              </div>
+              <div><b>ไม่มี Stop Loss แยกรายไม้</b><p>ทุกไม้ถูกดูแลเป็นกองเดียว และใช้จุดหยุดรวมของทั้งรอบ</p>
+              </div>
+              <div><b>หนึ่งรอบอาจเสียเท่าทุนของรอบ หรือมากกว่า</b><p>ค่าตั้งต้น 1/2 = ทุนต่อรอบราวครึ่งบัญชี · ยกทุนกลางรอบแล้วเสียได้เกินทุนตอนเริ่มรอบ · Gap, Slippage หรือสภาพคล่องบางช่วง อาจทำให้ผลจริงเกินระดับที่ตั้งใจ</p>
+              </div>
+              <div><b>ผลย้อนหลังไม่รับประกันอนาคต</b><p>Spread, Swap, Slippage และตลาดจริงอาจทำให้ผลต่างจากการทดสอบ</p>
+              </div>
+              <div><b>ใช้เฉพาะ XM GOLD M15</b><p>ค่าของระบบออกแบบกับสัญญา XM ไม่ควรนำไปใช้กับโบรกหรือสินทรัพย์อื่น</p>
+              </div>
+              <div><b>EA ต้องทำงานต่อเนื่องเพื่อจัดการไม้ใหม่</b><p>TP/SL ที่โบรกยังอยู่ แต่การเปิดและปรับแผนใหม่ต้องให้ EA ทำงาน</p>
+              </div>
+              <div><b>ไม้โตตามเงินในบัญชี (Rolling)</b><p>ทุนและขนาดไม้โตตามเงินในบัญชี · โดนล้างตอนบัญชีโตแล้ว เสียเป็นเงินมากกว่าโดนล้างตอนเริ่ม</p>
+              </div>
+              <div><b>ลอยเกินทุนตอนเริ่มรอบได้</b><p>เมื่อยกทุนกลางรอบ (+x%) ตะกร้าลอยได้ถึง 101–121% ของทุนตอนเริ่มรอบในเทส 8 ปี (+5% ถอน 25% = 120.1%) เพราะจุด SL ขยายตามทุนที่ทบแล้ว · แบบทุกรอบ (ไม่ยกกลางรอบ) อยู่ที่ 83–87%</p>
+              </div>
+              <div><b>กระดาน "To withdraw" คือแผน ไม่ใช่การถอนจริง</b><p>EA ไม่ย้ายเงินออกจากบัญชี · กระดานแค่บอกยอดที่วางแผนจะถอน คุณต้องถอนเอง</p>
+              </div>
+              </div>
+              <div class="gdb-risk-rule"><strong>หลักที่ใช้:</strong> อย่าให้รอบเดียวกินเงินทั้งบัญชี · ค่าตั้งต้น Capital = balance x 1/2 = เสี่ยงราวครึ่งบัญชีต่อรอบ · อยากเสี่ยงน้อยลงเลือก 1/3 หรือ 1/4 · ปิด Rolling: กรอก Capital ไม่เกิน 1 ใน 3 ของเงินทุน</div>
             </section>
 
             <h2 id="install">วิธีติดตั้ง</h2>
@@ -493,7 +609,7 @@ const installSteps = [
 
             <div class="risk-note">
               <span aria-hidden="true">⚠</span>
-              <p><strong>อัปเกรดจากรุ่นเก่า</strong> — ลาก EA ขึ้นชาร์ตครั้งแรกให้กด <strong>Reset</strong> ที่หน้า Inputs หนึ่งครั้ง ให้ค่าตั้งต้นมาถูกต้อง</p>
+              <p><strong>อัปเกรดจากรุ่นเก่า</strong> — ลาก EA ขึ้นชาร์ตครั้งแรกให้กด <strong>Reset</strong> ที่หน้า Inputs หนึ่งครั้ง ให้ค่าตั้งต้นมาถูกต้อง แล้วกรอก Capital เดิมของคุณกลับ</p>
             </div>
 
             <div class="mini-row">
@@ -524,9 +640,9 @@ const installSteps = [
         <section id="changelog" class="release-card scroll-mt-20">
           <div>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <strong>v4.10 · CUSTOM ปรับ AGILE Gear ได้เต็มระบบ</strong>
+            <strong>v4.11 · Rolling Capital ใช้กับบัญชีจริงได้แล้ว</strong>
           </div>
-          <p>ตั้ง Market Temp 8 ช่วง · Gear Lines · ชุดค่า 4 เกียร์ ได้เองทุกช่อง · แจก AGILE.set โหลดแล้วได้ค่าเท่า Mode AGILE ใช้เป็นจุดเริ่มปรับต่อ · Mode AGILE ค่าเดิมของ v4.01 ไม่เปลี่ยน</p>
+          <p>ทุนต่อรอบตามเงินในบัญชี (1/2 · 1/3 · 1/4) ยกทุนกลางรอบทุก +5% · กัน 25% ของกำไรรอบที่สำเร็จไว้ในกระดาน "To withdraw" (EA ไม่ถอนเอง) · ช่องตั้งค่าใหม่ 6 ช่องใต้ Capital / round · แถวใหม่บนแผง · ปิด Rolling = ทำงานเหมือน v4.10</p>
           <a href="/ea/gdbasket/changelog" class="text-primary text-sm font-semibold hover:underline px-4 pb-4 inline-block">ดูประวัติทุกเวอร์ชัน →</a>
         </section>
       </div>
@@ -617,6 +733,10 @@ const installSteps = [
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
               Mode AGILE
             </a>
+            <a href="#rolling">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+              Rolling Capital
+            </a>
             <a href="#risk">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M10.29 3.86l-8.82 14A2 2 0 003.18 21h17.64a2 2 0 001.71-3.14l-8.82-14a2 2 0 00-3.42 0z"/></svg>
               ความเสี่ยงที่ต้องรู้
@@ -639,7 +759,7 @@ const installSteps = [
         <!-- Topics -->
         <section>
           <h2>Topics</h2>
-          <div class="topic-list"><span>mt5</span><span>gold</span><span>grid-ea</span><span>risk-control</span><span>xm</span></div>
+          <div class="topic-list"><span>mt5</span><span>gold</span><span>grid-ea</span><span>risk-control</span><span>xm</span><span>rolling-capital</span></div>
         </section>
 
         <!-- Contributor + bug report -->
@@ -796,6 +916,23 @@ const installSteps = [
   .gdb-risk-list p { margin: 3px 0 0; color: var(--color-gray-dark); font-size: 10px; line-height: 1.6; }
   .gdb-risk-rule { margin: 0 18px 18px; padding: 11px 13px; border-left: 2px solid rgba(245,158,11,.6); border-radius: 6px; background: rgba(245,158,11,.035); color: var(--color-gray); font-size: 10.5px; line-height: 1.65; }
   .gdb-risk-rule strong { color: var(--color-secondary); }
+
+  /* v4.11 Rolling Capital blocks */
+  .readme-body .gdb-core-features.g2x2, .readme-body .gdb-safety-grid.g2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel-prev { background: #fff; color: #000; font: 12px Consolas, monospace; padding: 8px 12px; max-width: 380px; line-height: 1.6; margin: 14px auto; }
+  .panel-prev .pp-cap { color: #555; font: 11px 'Inter', sans-serif; margin-bottom: 4px; }
+  .panel-prev .pp-h { color: #777; text-align: right; }
+  .panel-prev .pp-r { display: flex; justify-content: flex-end; gap: 2ch; }
+  .panel-prev .pp-r span:first-child { color: #2e8b57; min-width: 14ch; text-align: right; }
+  .panel-prev .pp-r span:last-child { min-width: 12ch; text-align: right; }
+  .panel-prev .chg { background: #fff3b0; }
+  .roll-kpi-wrap { margin: -4px 0 18px; }
+  .roll-kpi-title { font-size: 12px; margin: 0 0 8px; color: var(--color-gray-light); }
+  .roll-kpi dd.positive { color: var(--color-secondary, #e8a33d) !important; }
+  .default-tag { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 1px 9px; background: var(--color-secondary); color: #1a1205; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  @media (max-width: 640px) {
+    .readme-body .gdb-core-features.g2x2, .readme-body .gdb-safety-grid.g2x2 { grid-template-columns: 1fr; }
+  }
 
   @media (max-width: 600px) {
     .kpi-row { grid-template-columns: repeat(2, 1fr) !important; }
