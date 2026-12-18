@@ -38,18 +38,13 @@ const courseItems = courses.map(c => ({
   count: lessonCounts.get(c.id) || 0,
   isLearn: c.data.courseType === 'learn',
   cardType: c.data.courseType, // 'learn' | 'learn-tool'
-  pinned: c.data.pinned ?? false,
-  pinOrder: c.data.pinOrder,
 }));
 
 type Item = (typeof eaItems)[number] | (typeof toolItems)[number] | (typeof courseItems)[number];
 const allItems: Item[] = [...eaItems, ...toolItems, ...courseItems];
 
-// single grid: pinned first (pin order), then the rest in list order
-const pinnedItems = allItems
-  .filter(i => i.pinned)
-  .sort((a, b) => (a.pinOrder ?? 999) - (b.pinOrder ?? 999));
-const gridItems = [...pinnedItems, ...allItems.filter(i => !i.pinned)];
+// single grid: plain list order (pins come only from admin site_settings.content_pins, applied client-side)
+const gridItems = allItems;
 
 const itemKey = (i: Item) => `${i.kind}:${i.id}`;
 
@@ -304,8 +299,8 @@ const pills = [
   const urlFilter = new URLSearchParams(window.location.search).get('filter');
   if (urlFilter === 'ea' || urlFilter === 'learn' || urlFilter === 'tool') applyFilter(urlFilter);
 
-  // ── ปักหมุดจาก admin: ดึง content_pins (site_settings) มาเรียงใหม่ใน grid เดียว ──
-  // pinned มาก่อน (ตามลำดับ pin) แล้วที่เหลือตามลำดับเดิม · fetch fail / ไม่มี pins = คงลำดับ SSR
+  // -- admin pins: fetch content_pins (site_settings) and reorder the single grid --
+  // pinned first (pin order), then the rest in SSR order · empty array = nothing pinned = SSR order · fetch fail = SSR order
   function applyPins(pins: { key: string; order?: number }[]) {
     const grid = document.getElementById('item-grid');
     if (!grid) return;
@@ -331,8 +326,8 @@ const pills = [
         if (!res.ok) return;
         const rows = await res.json();
         const pins = rows?.[0]?.value; // JSONB -> array [{key, order}]
-        if (Array.isArray(pins) && pins.length) applyPins(pins);
-      } catch (e) { /* keep SSR frontmatter default */ }
+        if (Array.isArray(pins)) applyPins(pins); // empty array = nothing pinned
+      } catch (e) { /* keep SSR order */ }
     })();
   }
 </script>

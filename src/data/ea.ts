@@ -10,7 +10,5 @@ export const eaItems = [
     live: true,
     href: '/ea/gdbasket',
     cardType: 'ea',
-    pinned: true,
-    pinOrder: 1,
   },
 ];

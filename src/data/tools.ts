@@ -12,7 +12,5 @@ export const toolItems = [
     footerText: 'ไป agentq.intensivetrader.com',
     actionText: 'สมัคร / โหลดแอป ↗',
     cardType: 'tool',
-    pinned: false,
-    pinOrder: undefined as number | undefined,
   },
 ];
