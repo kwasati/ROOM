@@ -4,6 +4,28 @@
 
 ---
 
+## 2026-12-18
+
+- [x] **หมุดตรงหลังบ้าน** - ถอด `pinned` / `pinOrder` ที่ฝังใน `src\data\ea.ts` `tools.ts` + schema · หลังบ้านปักว่าง = ไม่ปัก (a2a5a7c)
+
+## 2026-12-17
+
+- [x] **ลิงก์ XM วิ่งผ่าน /go** - ลิงก์ affiliate XM ชี้ route `/go/` นับคลิก · ถอด noreferrer (1d8bd97)
+- [x] **ปุ่ม VPS หน้า gdBasket** - ผ่าน `trder.click/room-vps` นับคลิก (4f4e5ba)
+
+## 2026-12-14
+
+- [x] **หน้า gdBasket v4.13** - เวอร์ชันการ์ด + จุดรุ่นล่าสุด + แถว releases + changelog v4.13 (v4.11 ไป `/d/gdbasket-v411`) (9f9cf15)
+
+## 2026-11-24
+
+- [x] **หน้า gdBasket v4.11 + Rolling Capital** - ท่อน Rolling Capital + ผลลัพธ์ + แถว KPI + การ์ดความเสี่ยง + ขั้นติดตั้ง · changelog v4.11 (d18235b)
+
+## 2026-11-19 (gdBasket)
+
+- [x] **ปุ่มโหลด MT5** - hero + แถวไฟล์ + ขั้นติดตั้งข้อ 2 ผ่าน `/d/gdbasket-mt5` (1fe4f9d)
+- [x] **หน้า Rolling Simulator** - สร้างใหม่ตามกฎ sim.js ปัจจุบัน (3120717)
+
 ## 2026-11-19
 
 - [x] **ถอดหมวด Signal** - หน้าแรกเหลือ 3 หมวด บทเรียน / EA / เครื่องมือ (งาน signal พับไว้)

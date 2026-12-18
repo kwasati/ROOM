@@ -16,7 +16,7 @@ room.intensivetrader.com (ภาษาไทย) — แหล่งรวม �
 ## WHAT
 | ที่ | คืออะไร |
 |---|---|
-| `src\pages\index.astro` | home hub (grid เดียว 4 หมวด + filter · ปักหมุดเรียงใน grid) |
+| `src\pages\index.astro` | home hub (grid เดียว 3 หมวด บทเรียน / EA / เครื่องมือ + filter · ปักหมุดเรียงใน grid) |
 | `src\pages\ea\gdbasket.astro` | หน้า EA gdBasket (hardcode รุ่น publish) |
 | `src\pages\ea\gdbasket\changelog.astro` | changelog gdBasket |
 | `src\pages\[slug].astro` · `[slug]\[lesson].astro` | หน้าคอร์ส / บทเรียน (จาก content collection) |
